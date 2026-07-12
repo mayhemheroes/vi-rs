@@ -1,0 +1,35 @@
+[package]
+name = "vi-mayhem-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+# vi is a real library crate; the harnesses drive its PUBLIC API.
+[dependencies]
+libfuzzer-sys = "0.4"
+vi = { path = "../.." }
+
+# Standalone fuzz crate, not part of any parent workspace.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "vni-fuzz"
+path = "fuzz_targets/vni-fuzz.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "parsing-fuzz"
+path = "fuzz_targets/parsing-fuzz.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "validation-fuzz"
+path = "fuzz_targets/validation-fuzz.rs"
+test = false
+doc = false

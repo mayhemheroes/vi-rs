@@ -1,0 +1,14 @@
+# vi-rs syllable validation — in-process libFuzzer target (cargo-fuzz).
+project: mayhemheroes/vi-rs
+target: validation-fuzz
+image: mayhemheroes/vi-rs:latest
+
+cmds:
+  - cmd: /mayhem/validation-fuzz
+    libfuzzer: true
+
+# Benign seed corpus (spec §9): server tar (accumulation) + the canonical
+# per-target local path.
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/validation-fuzz/testsuite

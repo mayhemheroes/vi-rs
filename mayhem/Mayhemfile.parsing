@@ -1,0 +1,14 @@
+# vi-rs syllable/vowel parsing — in-process libFuzzer target (cargo-fuzz).
+project: mayhemheroes/vi-rs
+target: parsing-fuzz
+image: mayhemheroes/vi-rs:latest
+
+cmds:
+  - cmd: /mayhem/parsing-fuzz
+    libfuzzer: true
+
+# Benign seed corpus (spec §9): server tar (accumulation) + the canonical
+# per-target local path.
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/parsing-fuzz/testsuite
